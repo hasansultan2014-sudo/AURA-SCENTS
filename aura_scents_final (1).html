@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA SCENTS — Craft Your Signature</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap');
+
+:root {
+--gold: #C9A84C;
+--gold-light: #E8D5A3;
+--dark: #0E0B08;
+--cream: #F5EFE6;
+--mid: #2A2018;
+--text: #3B3228;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(--dark);
+color: var(--cream);
+font-family: 'Montserrat', sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+display: flex; justify-content: space-between; align-items: center;
+padding: 1.5rem 4rem;
+background: linear-gradient(to bottom, rgba(14,11,8,0.95), transparent);
+backdrop-filter: blur(4px);
+}
+.logo {
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.6rem; font-weight: 300; letter-spacing: 0.3em;
+color: var(--gold); text-decoration: none;
+}
+.logo span { font-style: italic; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+color: var(--cream); text-decoration: none; font-size: 0.7rem;
+letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.8;
+transition: opacity 0.3s, color 0.3s;
+}
+.nav-links a:hover { opacity: 1; color: var(--gold); }
+
+/* HERO */
+.hero {
+height: 100vh;
+display: flex; flex-direction: column; justify-content: center; align-items: center;
+text-align: center;
+position: relative;
+background: radial-gradient(ellipse at 60% 40%, #2A1A0A 0%, #0E0B08 60%);
+overflow: hidden;
+}
+.hero::before {
+content: '';
+position: absolute; inset: 0;
+background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='200' cy='200' r='180' fill='none' stroke='%23C9A84C' stroke-width='0.5' opacity='0.15'/%3E%3Ccircle cx='200' cy='200' r='140' fill='none' stroke='%23C9A84C' stroke-width='0.5' opacity='0.1'/%3E%3Ccircle cx='200' cy='200' r='100' fill='none' stroke='%23C9A84C' stroke-width='0.5' opacity='0.08'/%3E%3C/svg%3E") center/600px no-repeat;
+animation: pulse 8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.05);opacity:1} }
+
+.hero-tagline {
+font-size: 0.65rem; letter-spacing: 0.5em; text-transform: uppercase;
+color: var(--gold); margin-bottom: 1.5rem; opacity: 0;
+animation: fadeUp 1s 0.3s forwards;
+}
+.hero h1 {
+font-family: 'Cormorant Garamond', serif;
+font-size: clamp(4rem, 10vw, 8rem); font-weight: 300; line-height: 1;
+letter-spacing: 0.05em; opacity: 0;
+animation: fadeUp 1s 0.6s forwards;
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-sub {
+margin-top: 1.5rem; font-size: 0.8rem; letter-spacing: 0.2em;
+opacity: 0; color: var(--gold-light);
+animation: fadeUp 1s 0.9s forwards;
+}
+.hero-cta {
+margin-top: 3rem; opacity: 0;
+animation: fadeUp 1s 1.2s forwards;
+}
+.btn-gold {
+display: inline-block; padding: 0.9rem 3rem;
+border: 1px solid var(--gold); color: var(--gold);
+text-decoration: none; font-size: 0.65rem; letter-spacing: 0.3em;
+text-transform: uppercase; transition: all 0.4s;
+}
+.btn-gold:hover { background: var(--gold); color: var(--dark); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION BASE */
+section { padding: 6rem 4rem; }
+.section-label {
+font-size: 0.6rem; letter-spacing: 0.5em; text-transform: uppercase;
+color: var(--gold); margin-bottom: 1rem;
+}
+.section-title {
+font-family: 'Cormorant Garamond', serif;
+font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1.15;
+color: var(--cream);
+}
+.section-title em { font-style: italic; color: var(--gold); }
+
+/* HOW IT WORKS */
+.how { background: #110D09; }
+.how-grid {
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem;
+margin-top: 4rem;
+}
+.how-card {
+border-top: 1px solid rgba(201,168,76,0.3);
+padding-top: 2rem;
+transition: border-color 0.3s;
+}
+.how-card:hover { border-color: var(--gold); }
+.how-num {
+font-family: 'Cormorant Garamond', serif;
+font-size: 3.5rem; color: rgba(201,168,76,0.2); font-weight: 300;
+line-height: 1;
+}
+.how-card h3 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.4rem; font-weight: 400; color: var(--cream);
+margin: 0.5rem 0;
+}
+.how-card p { font-size: 0.78rem; line-height: 1.8; color: rgba(245,239,230,0.6); }
+
+/* CUSTOMIZE */
+.customize { background: var(--dark); }
+.customize-inner {
+display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+align-items: center; margin-top: 4rem;
+}
+.customize-visual {
+position: relative; height: 500px;
+display: flex; justify-content: center; align-items: center;
+}
+.bottle-svg { width: 220px; filter: drop-shadow(0 20px 60px rgba(201,168,76,0.3)); }
+.option-pills {
+position: absolute; right: -20px; top: 50%;
+transform: translateY(-50%);
+display: flex; flex-direction: column; gap: 0.8rem;
+}
+.pill {
+padding: 0.5rem 1.2rem; border: 1px solid rgba(201,168,76,0.4);
+font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+cursor: pointer; transition: all 0.3s; white-space: nowrap;
+}
+.pill:hover, .pill.active { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+.customize-options h2 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 2.5rem; font-weight: 300; margin-bottom: 1.5rem;
+}
+.option-group { margin-bottom: 2rem; }
+.option-group label {
+font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
+color: var(--gold); display: block; margin-bottom: 0.8rem;
+}
+.swatches { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.swatch {
+width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+border: 2px solid transparent; transition: all 0.3s;
+}
+.swatch:hover, .swatch.selected { border-color: var(--gold); transform: scale(1.1); }
+.scent-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tag {
+padding: 0.4rem 1rem; border: 1px solid rgba(245,239,230,0.2);
+font-size: 0.65rem; letter-spacing: 0.15em; cursor: pointer;
+transition: all 0.3s; text-transform: uppercase;
+}
+.tag:hover, .tag.active { border-color: var(--gold); color: var(--gold); }
+
+/* SCENTS */
+.scents { background: #110D09; }
+.scents-grid {
+display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+margin-top: 4rem;
+}
+.scent-card {
+background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.15);
+padding: 2rem 1.5rem; text-align: center;
+transition: all 0.4s; cursor: pointer;
+}
+.scent-card:hover {
+background: rgba(201,168,76,0.05); border-color: rgba(201,168,76,0.5);
+transform: translateY(-4px);
+}
+.scent-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.scent-card h3 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.3rem; font-weight: 400; margin-bottom: 0.5rem;
+}
+.scent-card p { font-size: 0.7rem; color: rgba(245,239,230,0.5); line-height: 1.7; }
+.scent-price {
+margin-top: 1.2rem; font-size: 0.65rem; letter-spacing: 0.3em;
+color: var(--gold);
+}
+
+/* SIZES */
+.sizes { background: var(--dark); }
+.sizes-row {
+display: flex; gap: 2rem; margin-top: 4rem; align-items: flex-end;
+}
+.size-card {
+flex: 1; border: 1px solid rgba(201,168,76,0.2);
+padding: 2.5rem 1.5rem; text-align: center;
+transition: all 0.4s;
+}
+.size-card:hover { border-color: var(--gold); }
+.size-card.featured {
+border-color: var(--gold); background: rgba(201,168,76,0.05);
+transform: translateY(-12px);
+}
+.size-card .ml {
+font-family: 'Cormorant Garamond', serif;
+font-size: 3rem; font-weight: 300; color: var(--gold);
+}
+.size-card .ml span { font-size: 1.2rem; }
+.size-card h4 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.2rem; font-weight: 400; margin: 0.5rem 0;
+}
+.size-card p { font-size: 0.7rem; color: rgba(245,239,230,0.5); }
+.size-price { margin-top: 1rem; color: var(--gold); font-size: 0.8rem; letter-spacing: 0.2em; }
+
+/* TESTIMONIALS */
+.testimonials { background: #110D09; text-align: center; }
+.testimonials-grid {
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+margin-top: 4rem;
+}
+.tcard {
+padding: 2.5rem; border: 1px solid rgba(201,168,76,0.12);
+position: relative;
+}
+.tcard::before {
+content: '"';
+font-family: 'Cormorant Garamond', serif;
+font-size: 5rem; color: var(--gold); opacity: 0.2;
+position: absolute; top: 0; left: 1.5rem; line-height: 1;
+}
+.tcard p { font-size: 0.82rem; line-height: 1.9; color: rgba(245,239,230,0.7); font-style: italic; }
+.tcard-author { margin-top: 1.5rem; font-size: 0.65rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; }
+
+/* FOOTER */
+footer {
+padding: 4rem; border-top: 1px solid rgba(201,168,76,0.2);
+display: flex; justify-content: space-between; align-items: center;
+}
+footer .logo { font-size: 1.3rem; }
+footer p { font-size: 0.65rem; color: rgba(245,239,230,0.4); letter-spacing: 0.2em; }
+
+/* BUILDER MODAL */
+.modal-overlay {
+display: none; position: fixed; inset: 0; z-index: 200;
+background: rgba(14,11,8,0.95); backdrop-filter: blur(10px);
+justify-content: center; align-items: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+background: #1A1410; border: 1px solid rgba(201,168,76,0.3);
+max-width: 700px; width: 90%; padding: 3rem; position: relative;
+max-height: 90vh; overflow-y: auto;
+}
+.modal-close {
+position: absolute; top: 1.5rem; right: 1.5rem;
+background: none; border: none; color: var(--gold);
+font-size: 1.5rem; cursor: pointer;
+}
+.modal h2 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 2rem; font-weight: 300; margin-bottom: 2rem;
+}
+.form-row { margin-bottom: 1.5rem; }
+.form-row label {
+display: block; font-size: 0.6rem; letter-spacing: 0.4em;
+text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem;
+}
+.form-row select, .form-row input {
+width: 100%; background: rgba(255,255,255,0.05);
+border: 1px solid rgba(201,168,76,0.3); color: var(--cream);
+padding: 0.8rem 1rem; font-family: 'Montserrat', sans-serif;
+font-size: 0.8rem; outline: none; transition: border-color 0.3s;
+-webkit-appearance: none;
+}
+.form-row select:focus, .form-row input:focus { border-color: var(--gold); }
+.form-row select option { background: #1A1410; }
+.btn-submit {
+width: 100%; padding: 1rem; background: var(--gold);
+border: none; color: var(--dark); font-family: 'Montserrat', sans-serif;
+font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+cursor: pointer; transition: opacity 0.3s; margin-top: 1rem;
+}
+.btn-submit:hover { opacity: 0.9; }
+#order-summary {
+background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
+padding: 1.5rem; margin-top: 1.5rem; font-size: 0.78rem; line-height: 1.8;
+}
+#order-summary strong { color: var(--gold); }
+
+@media(max-width:900px){
+nav{padding:1rem 2rem;}
+.nav-links{display:none;}
+section{padding:4rem 2rem;}
+.how-grid,.scents-grid{grid-template-columns:1fr 1fr;}
+.customize-inner{grid-template-columns:1fr;}
+.sizes-row{flex-wrap:wrap;}
+.testimonials-grid{grid-template-columns:1fr;}
+footer{flex-direction:column;gap:1rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#" class="logo">AURA <span>Scents</span></a>
+<ul class="nav-links">
+<li><a href="#how">How It Works</a></li>
+<li><a href="#customize">Customize</a></li>
+<li><a href="#scents">Scents</a></li>
+<li><a href="#sizes">Sizes</a></li>
+<li><a href="#" onclick="openModal()">Build Yours</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<p class="hero-tagline">Luxury Personalized Perfumery</p>
+<h1>Your Scent.<br><em>Your Story.</em></h1>
+<p class="hero-sub">Choose your notes. Choose your bottle. Choose your size.</p>
+<div class="hero-cta">
+<a href="#" class="btn-gold" onclick="openModal(); return false;">Begin Your Creation</a>
+</div>
+</section>
+
+<section class="how" id="how">
+<p class="section-label">The Process</p>
+<h2 class="section-title">How <em>Aura Scents</em> Works</h2>
+<div class="how-grid">
+<div class="how-card">
+<div class="how-num">01</div>
+<h3>Choose Your Scent Notes</h3>
+<p>Browse our curated library of over 40 premium fragrance notes — from top notes like bergamot and pink pepper, to deep base notes like oud and vetiver. Mix and match to create a scent that is entirely your own.</p>
+</div>
+<div class="how-card">
+<div class="how-num">02</div>
+<h3>Select Your Bottle</h3>
+<p>Choose from our collection of handcrafted glass vessels — each designed with a distinct aesthetic. Whether you prefer a minimalist cylinder, ornate arabesque, or sleek modern flacon, your bottle reflects your personality.</p>
+</div>
+<div class="how-card">
+<div class="how-num">03</div>
+<h3>Pick Your Size</h3>
+<p>Select from our three signature sizes: a travel-ready 30ml, our classic 50ml, or the luxurious 100ml statement piece. Each size is available in all bottle styles and is filled fresh upon your order.</p>
+</div>
+</div>
+</section>
+
+<section class="customize" id="customize">
+<p class="section-label">Your Creation</p>
+<h2 class="section-title">Every Detail,<br><em>Yours to Decide</em></h2>
+<div class="customize-inner">
+<div class="customize-visual">
+<svg class="bottle-svg" viewBox="0 0 120 280" fill="none" xmlns="http://www.w3.org/2000/svg" id="bottle-display">
+<rect x="45" y="0" width="30" height="20" rx="3" fill="#C9A84C" opacity="0.6"/>
+<rect x="42" y="18" width="36" height="12" rx="2" fill="#C9A84C" opacity="0.4"/>
+<path d="M30 50 Q25 80 20 120 L20 240 Q20 260 60 260 Q100 260 100 240 L100 120 Q95 80 90 50 Z" fill="url(#bottleGrad)" stroke="#C9A84C" stroke-width="0.8" opacity="0.9"/>
+<path d="M42 30 L30 50 L90 50 L78 30 Z" fill="#C9A84C" opacity="0.3"/>
+<rect x="30" y="150" width="60" height="60" rx="2" fill="rgba(14,11,8,0.4)"/>
+<text x="60" y="175" text-anchor="middle" fill="#C9A84C" font-family="Cormorant Garamond" font-size="8" font-style="italic">AURA</text>
+<text x="60" y="190" text-anchor="middle" fill="#C9A84C" font-family="Cormorant Garamond" font-size="6">SCENTS</text>
+<text x="60" y="205" text-anchor="middle" fill="rgba(201,168,76,0.5)" font-family="Montserrat" font-size="5" id="bottle-name-label">Custom Blend</text>
+<defs>
+<linearGradient id="bottleGrad" x1="20" y1="0" x2="100" y2="280" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#D4C4A8" id="grad-start"/>
+<stop offset="100%" stop-color="#8B7355" id="grad-end"/>
+</linearGradient>
+</defs>
+</svg>
+<div class="option-pills">
+<div class="pill active" onclick="setStyle('classic', this)">Classic</div>
+<div class="pill" onclick="setStyle('arabesque', this)">Arabesque</div>
+<div class="pill" onclick="setStyle('modern', this)">Modern</div>
+<div class="pill" onclick="setStyle('crystal', this)">Crystal</div>
+</div>
+</div>
+<div class="customize-options">
+<h2>Design Your <em style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-style:italic">Perfect</em> Fragrance</h2>
+
+<div class="option-group">
+<label>Bottle Color</label>
+<div class="swatches">
+<div class="swatch selected" style="background:#D4C4A8" onclick="setColor('#D4C4A8','#8B7355',this)" title="Champagne"></div>
+<div class="swatch" style="background:#1A1A2E" onclick="setColor('#2A2A4E','#0A0A1A',this)" title="Midnight"></div>
+<div class="swatch" style="background:#2D5016" onclick="setColor('#4A7A28','#1A3008',this)" title="Forest"></div>
+<div class="swatch" style="background:#8B0000" onclick="setColor('#B22020','#5A0000',this)" title="Rouge"></div>
+<div class="swatch" style="background:#E8E8E8" onclick="setColor('#F5F5F5','#C0C0C0',this)" title="Crystal"></div>
+<div class="swatch" style="background:#1C1C1C" onclick="setColor('#2C2C2C','#0A0A0A',this)" title="Obsidian"></div>
+</div>
+</div>
+
+<div class="option-group">
+<label>Top Notes (Choose 2)</label>
+<div class="scent-tags" id="top-tags">
+<div class="tag active" onclick="toggleTag(this)">Bergamot</div>
+<div class="tag" onclick="toggleTag(this)">Pink Pepper</div>
+<div class="tag active" onclick="toggleTag(this)">Lemon Zest</div>
+<div class="tag" onclick="toggleTag(this)">Neroli</div>
+<div class="tag" onclick="toggleTag(this)">Grapefruit</div>
+</div>
+</div>
+
+<div class="option-group">
+<label>Heart Notes (Choose 2)</label>
+<div class="scent-tags">
+<div class="tag active" onclick="toggleTag(this)">Rose</div>
+<div class="tag" onclick="toggleTag(this)">Jasmine</div>
+<div class="tag active" onclick="toggleTag(this)">Iris</div>
+<div class="tag" onclick="toggleTag(this)">Peony</div>
+<div class="tag" onclick="toggleTag(this)">Ylang Ylang</div>
+</div>
+</div>
+
+<div class="option-group">
+<label>Base Notes (Choose 1)</label>
+<div class="scent-tags">
+<div class="tag active" onclick="toggleTag(this)">Oud</div>
+<div class="tag" onclick="toggleTag(this)">Vetiver</div>
+<div class="tag" onclick="toggleTag(this)">Amber</div>
+<div class="tag" onclick="toggleTag(this)">Sandalwood</div>
+<div class="tag" onclick="toggleTag(this)">Musk</div>
+</div>
+</div>
+
+<a href="#" class="btn-gold" onclick="openModal(); return false;" style="display:inline-block;margin-top:1rem">Order This Blend</a>
+</div>
+</div>
+</section>
+
+<section class="scents" id="scents">
+<p class="section-label">Our Collections</p>
+<h2 class="section-title">Signature <em>Scent Families</em></h2>
+<div class="scents-grid">
+<div class="scent-card">
+<div class="scent-icon">🌹</div>
+<h3>Floral</h3>
+<p>Romantic, feminine, and timeless. Rose, jasmine, peony, and lily woven into something unforgettable.</p>
+<p class="scent-price">From SAR 180</p>
+</div>
+<div class="scent-card">
+<div class="scent-icon">🌿</div>
+<h3>Woody & Earthy</h3>
+<p>Grounded and sensual. Cedar, sandalwood, patchouli, and vetiver for those who carry depth.</p>
+<p class="scent-price">From SAR 200</p>
+</div>
+<div class="scent-card">
+<div class="scent-icon">🍊</div>
+<h3>Citrus & Fresh</h3>
+<p>Energising and clean. Bergamot, grapefruit, neroli, and marine notes for a vibrant presence.</p>
+<p class="scent-price">From SAR 165</p>
+</div>
+<div class="scent-card">
+<div class="scent-icon">🪵</div>
+<h3>Oud & Oriental</h3>
+<p>Rich, smoky, and mysterious. Oud, amber, saffron, and incense — a scent that commands attention.</p>
+<p class="scent-price">From SAR 250</p>
+</div>
+</div>
+</section>
+
+<section class="sizes" id="sizes">
+<p class="section-label">Choose Your Size</p>
+<h2 class="section-title">Every <em>Occasion</em><br>Has Its Vessel</h2>
+<div class="sizes-row">
+<div class="size-card">
+<div class="ml">30<span>ml</span></div>
+<h4>The Traveller</h4>
+<p>Perfect for daily carry. TSA-compliant, sleek, and effortlessly portable.</p>
+<p class="size-price">From SAR 165</p>
+</div>
+<div class="size-card featured">
+<div class="ml">50<span>ml</span></div>
+<h4>The Classic</h4>
+<p>Our most popular size. The ideal balance between elegance and longevity.</p>
+<p class="size-price">From SAR 215</p>
+</div>
+<div class="size-card">
+<div class="ml">100<span>ml</span></div>
+<h4>The Statement</h4>
+<p>A centrepiece for your dresser. Generous, bold, and unmistakably luxurious.</p>
+<p class="size-price">From SAR 320</p>
+</div>
+</div>
+</section>
+
+<section class="testimonials">
+<p class="section-label">What They Say</p>
+<h2 class="section-title">Scents That <em>Linger</em></h2>
+<div class="testimonials-grid">
+<div class="tcard">
+<p>I never thought I could create something so personal. My blend — bergamot, iris, and oud — is exactly me. Every time I wear it, people ask what I'm wearing.</p>
+<p class="tcard-author">— Layla A., Riyadh</p>
+</div>
+<div class="tcard">
+<p>The crystal bottle I chose sits on my dresser like a piece of art. The whole experience, from choosing notes to receiving it, felt genuinely luxurious.</p>
+<p class="tcard-author">— Noura M., Dubai</p>
+</div>
+<div class="tcard">
+<p>I ordered the 100ml as a gift for my mother. She cried. That says everything about how special this is. We will never go back to off-the-shelf perfumes.</p>
+<p class="tcard-author">— Sara K., Jeddah</p>
+</div>
+</div>
+</section>
+
+<footer>
+<a href="#" class="logo">AURA <span>Scents</span></a>
+<p>© 2025 Aura Scents. Crafted with intention. aurascents.com</p>
+</footer>
+
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+<div class="modal">
+<button class="modal-close" onclick="closeModal()">✕</button>
+<h2>Build Your <em style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-style:italic">Signature</em></h2>
+
+<div class="form-row">
+<label>Your Name</label>
+<input type="text" id="f-name" placeholder="Enter your name" oninput="updateSummary()">
+</div>
+<div class="form-row">
+<label>Scent Family</label>
+<select id="f-scent" onchange="updateSummary()">
+<option value="">— Select —</option>
+<option>Floral (Rose, Jasmine, Iris)</option>
+<option>Woody & Earthy (Cedar, Sandalwood, Vetiver)</option>
+<option>Citrus & Fresh (Bergamot, Neroli, Grapefruit)</option>
+<option>Oud & Oriental (Oud, Amber, Saffron)</option>
+<option>Custom Blend (Bespoke Consultation)</option>
+</select>
+</div>
+<div class="form-row">
+<label>Bottle Style</label>
+<select id="f-bottle" onchange="updateSummary()">
+<option value="">— Select —</option>
+<option>Classic Cylinder</option>
+<option>Arabesque Ornate</option>
+<option>Modern Flacon</option>
+<option>Crystal Faceted</option>
+</select>
+</div>
+<div class="form-row">
+<label>Bottle Color</label>
+<select id="f-color" onchange="updateSummary()">
+<option value="">— Select —</option>
+<option>Champagne Gold</option>
+<option>Midnight Blue</option>
+<option>Forest Green</option>
+<option>Rouge Red</option>
+<option>Crystal Clear</option>
+<option>Obsidian Black</option>
+</select>
+</div>
+<div class="form-row">
+<label>Size</label>
+<select id="f-size" onchange="updateSummary()">
+<option value="">— Select —</option>
+<option>30ml — The Traveller</option>
+<option>50ml — The Classic</option>
+<option>100ml — The Statement</option>
+</select>
+</div>
+
+<div id="order-summary" style="display:none">
+<strong>Your Order Summary</strong><br>
+<span id="summary-text"></span>
+</div>
+
+<button class="btn-submit" onclick="submitOrder()">Place My Order →</button>
+</div>
+</div>
+
+<div class="modal-overlay" id="location-modal" onclick="closeLocationOutside(event)">
+<div class="modal">
+<button class="modal-close" onclick="closeLocationModal()">✕</button>
+<h2>Select Your <em style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-style:italic">Location</em></h2>
+
+<div class="form-row">
+<label>Choose City</label>
+<button class="btn-submit" style="margin-top:0.7rem;" onclick="selectLocation('Riyadh')">Riyadh</button>
+<button class="btn-submit" style="margin-top:0.7rem;" onclick="selectLocation('Dubai')">Dubai</button>
+<button class="btn-submit" style="margin-top:0.7rem;" onclick="selectLocation('Jeddah')">Jeddah</button>
+</div>
+</div>
+</div>
+
+<div class="modal-overlay" id="payment-modal" onclick="closePaymentOutside(event)">
+<div class="modal">
+<button class="modal-close" onclick="closePaymentModal()">✕</button>
+<h2>Choose <em style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-style:italic">Payment</em></h2>
+
+<div class="form-row">
+<label>Payment Method</label>
+<button class="btn-submit" style="margin-top:0.7rem;" onclick="confirmOrder('Card')">Card</button>
+<button class="btn-submit" style="margin-top:0.7rem;" onclick="confirmOrder('Cash')">Cash</button>
+</div>
+</div>
+</div>
+
+
+<div class="modal-overlay" id="confirm-modal" onclick="closeConfirmOutside(event)">
+<div class="modal">
+<button class="modal-close" onclick="closeConfirmModal()">✕</button>
+<h2>Order <em style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-style:italic">Confirmed</em></h2>
+
+<div style="margin-top:1rem;padding:1.1rem 1.2rem;border:1px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.05);">
+<p style="font-size:0.62rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:0.7rem;">Order Number</p>
+<p id="confirm-order-number" style="font-size:1rem;letter-spacing:0.18em;color:var(--cream);"></p>
+</div>
+
+<div style="margin-top:1.5rem; font-size:0.85rem; line-height:1.8; color:rgba(245,239,230,0.8)">
+  <p id="email-status" style="opacity:0; transform:translateY(10px); transition:all 0.5s ease; color:var(--gold-light); margin-bottom:1rem;">
+    ✉ Confirmation email sent successfully.
+  </p>
+
+  <p>Your custom Aura Scents fragrance is now being crafted by our perfumers.</p>
+  
+  <p style="margin-top:1rem;">
+    <strong style="color:var(--gold)">Delivery Location:</strong> <span id="confirm-location"></span><br>
+    <strong style="color:var(--gold)">Payment Method:</strong> <span id="confirm-payment"></span>
+  </p>
+
+  <p style="margin-top:1rem;">
+    Your order will be prepared within <strong>48 hours</strong> and delivered within <strong>5–7 business days</strong>.
+  </p>
+</div>
+
+<div style="margin-top:1.8rem;">
+  <p style="font-size:0.62rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">Tracking Progress</p>
+  <div style="display:flex;justify-content:space-between;gap:0.8rem;flex-wrap:wrap;">
+    <div style="flex:1;min-width:120px;padding:1rem;border:1px solid rgba(201,168,76,0.28);background:rgba(201,168,76,0.08);text-align:center;">
+      <div style="font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.45rem;">Step 1</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;">Order Received</div>
+    </div>
+    <div style="flex:1;min-width:120px;padding:1rem;border:1px solid rgba(201,168,76,0.16);text-align:center;opacity:0.88;">
+      <div style="font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.45rem;">Step 2</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;">In Production</div>
+    </div>
+    <div style="flex:1;min-width:120px;padding:1rem;border:1px solid rgba(201,168,76,0.16);text-align:center;opacity:0.88;">
+      <div style="font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.45rem;">Step 3</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;">Out for Delivery</div>
+    </div>
+  </div>
+</div>
+
+<button class="btn-submit" style="margin-top:2rem;" onclick="showTrackingPage()">Track My Order</button>
+<button class="btn-submit" style="margin-top:0.8rem;background:transparent;border:1px solid var(--gold);color:var(--gold);" onclick="finishOrder()">Done</button>
+</div>
+</div>
+
+<div class="modal-overlay" id="tracking-modal" onclick="closeTrackingOutside(event)">
+<div class="modal">
+<button class="modal-close" onclick="closeTrackingModal()">✕</button>
+<h2>Order <em style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-style:italic">Tracking</em></h2>
+
+<div style="margin-top:1rem;padding:1.2rem;border:1px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.05);font-size:0.8rem;line-height:1.8;">
+  <p><strong style="color:var(--gold)">Order Number:</strong> <span id="tracking-order-number"></span></p>
+  <p><strong style="color:var(--gold)">Current Status:</strong> Being crafted by our perfumers</p>
+  <p><strong style="color:var(--gold)">Estimated Delivery:</strong> 5–7 business days</p>
+</div>
+
+<div style="margin-top:1.6rem;display:grid;gap:0.9rem;">
+  <div style="padding:1rem;border-left:2px solid var(--gold);background:rgba(255,255,255,0.03);">
+    <div style="font-size:0.63rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.45rem;">Just Now</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;">Order Confirmed</div>
+    <div style="font-size:0.78rem;color:rgba(245,239,230,0.7);margin-top:0.3rem;">Your order has been received and approved.</div>
+  </div>
+  <div style="padding:1rem;border-left:2px solid rgba(201,168,76,0.35);background:rgba(255,255,255,0.02);">
+    <div style="font-size:0.63rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.45rem;">Next</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;">Fragrance Blending</div>
+    <div style="font-size:0.78rem;color:rgba(245,239,230,0.7);margin-top:0.3rem;">Our perfumers will begin preparing your custom scent.</div>
+  </div>
+  <div style="padding:1rem;border-left:2px solid rgba(201,168,76,0.35);background:rgba(255,255,255,0.02);">
+    <div style="font-size:0.63rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.45rem;">Final Step</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;">Delivery Arrival</div>
+    <div style="font-size:0.78rem;color:rgba(245,239,230,0.7);margin-top:0.3rem;">Your perfume will arrive at your selected city address.</div>
+  </div>
+</div>
+
+<button class="btn-submit" style="margin-top:2rem;" onclick="finishTracking()">Back to Site</button>
+</div>
+</div>
+
+<script>
+let selectedLocation = '';
+let selectedPayment = '';
+let orderNumber = '';
+
+function openModal(){ document.getElementById('modal').classList.add('open'); }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function closeModalOutside(e){ if(e.target.id==='modal') closeModal(); }
+
+function openLocationModal(){ document.getElementById('location-modal').classList.add('open'); }
+function closeLocationModal(){ document.getElementById('location-modal').classList.remove('open'); }
+function closeLocationOutside(e){ if(e.target.id==='location-modal') closeLocationModal(); }
+
+function openPaymentModal(){ document.getElementById('payment-modal').classList.add('open'); }
+function closePaymentModal(){ document.getElementById('payment-modal').classList.remove('open'); }
+function closePaymentOutside(e){ if(e.target.id==='payment-modal') closePaymentModal(); }
+
+function openConfirmModal(){ document.getElementById('confirm-modal').classList.add('open'); }
+function closeConfirmModal(){ document.getElementById('confirm-modal').classList.remove('open'); }
+function closeConfirmOutside(e){ if(e.target.id==='confirm-modal') closeConfirmModal(); }
+
+function openTrackingModal(){ document.getElementById('tracking-modal').classList.add('open'); }
+function closeTrackingModal(){ document.getElementById('tracking-modal').classList.remove('open'); }
+function closeTrackingOutside(e){ if(e.target.id==='tracking-modal') closeTrackingModal(); }
+
+function setColor(c1, c2, el) {
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('grad-start').setAttribute('stop-color', c1);
+  document.getElementById('grad-end').setAttribute('stop-color', c2);
+}
+
+function setStyle(style, el) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleTag(el) { el.classList.toggle('active'); }
+
+function updateSummary() {
+  const name = document.getElementById('f-name').value;
+  const scent = document.getElementById('f-scent').value;
+  const bottle = document.getElementById('f-bottle').value;
+  const color = document.getElementById('f-color').value;
+  const size = document.getElementById('f-size').value;
+  const div = document.getElementById('order-summary');
+  const text = document.getElementById('summary-text');
+
+  if (scent || bottle || size) {
+    div.style.display = 'block';
+    text.innerHTML =
+      `${name ? 'For: <strong>' + name + '</strong><br>' : ''}` +
+      `${scent ? 'Scent: <strong>' + scent + '</strong><br>' : ''}` +
+      `${bottle ? 'Bottle: <strong>' + bottle + '</strong><br>' : ''}` +
+      `${color ? 'Color: <strong>' + color + '</strong><br>' : ''}` +
+      `${size ? 'Size: <strong>' + size + '</strong>' : ''}`;
+  }
+}
+
+function submitOrder() {
+  closeModal();
+  openLocationModal();
+}
+
+function selectLocation(location) {
+  selectedLocation = location;
+  closeLocationModal();
+  openPaymentModal();
+}
+
+function generateOrderNumber() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let randomPart = '';
+  for (let i = 0; i < 8; i++) {
+    randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return 'AURA-' + randomPart;
+}
+
+function confirmOrder(paymentMethod) {
+  selectedPayment = paymentMethod;
+  orderNumber = generateOrderNumber();
+
+  document.getElementById('confirm-location').innerText = selectedLocation;
+  document.getElementById('confirm-payment').innerText = selectedPayment;
+  document.getElementById('confirm-order-number').innerText = orderNumber;
+  document.getElementById('tracking-order-number').innerText = orderNumber;
+
+  closePaymentModal();
+  openConfirmModal();
+
+  const emailStatus = document.getElementById('email-status');
+  emailStatus.style.opacity = '0';
+  emailStatus.style.transform = 'translateY(10px)';
+  setTimeout(() => {
+    emailStatus.style.opacity = '1';
+    emailStatus.style.transform = 'translateY(0)';
+  }, 250);
+}
+
+function showTrackingPage() {
+  closeConfirmModal();
+  openTrackingModal();
+}
+
+function finishTracking() {
+  closeTrackingModal();
+}
+
+function finishOrder() {
+  closeConfirmModal();
+}
+</script>
+</body>
+</html>
